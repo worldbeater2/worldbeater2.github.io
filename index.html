@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>My Legaltech Jobs</title>
+  <style>
+    :root{font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color-scheme:light dark}
+    body{min-height:100vh;display:grid;place-items:center;margin:0;padding:24px;box-sizing:border-box;background:#f4f7f6;color:#102d29}
+    main{max-width:480px;background:#fff;border:1px solid #dce8e3;border-radius:20px;padding:36px;box-shadow:0 12px 40px #102d2910}
+    h1{font-size:clamp(28px,6vw,40px);margin:0 0 12px;letter-spacing:-.04em}
+    p{line-height:1.55;color:#425a55}
+    a.button{display:inline-block;background:#034239;color:#fff;text-decoration:none;padding:14px 20px;border-radius:10px;font-weight:650;margin:10px 0}
+    a.button:hover{background:#056455}
+    small{display:block;color:#637a74;line-height:1.5;margin-top:12px}
+    @media(prefers-color-scheme:dark){body{background:#101a18;color:#eef8f3}main{background:#1b2926;border-color:#354a44}p{color:#bdcdc7}small{color:#a7bbb4}}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>My Legaltech Jobs</h1>
+    <p>This is the easy-to-remember entrance to my job board. Bookmark <strong>this page</strong>; the tunnel address behind the button may change.</p>
+    <a class="button" id="board" href="#" aria-disabled="true">Loading current link…</a>
+    <small id="status">Checking the current address.</small>
+  </main>
+  <script>
+    (async()=>{
+      const button=document.getElementById('board'), status=document.getElementById('status');
+      try{
+        const response=await fetch('./current.json?'+Date.now(),{cache:'no-store'});
+        if(!response.ok) throw new Error('address unavailable');
+        const {url}=await response.json();
+        const u=new URL(url);
+        if(u.protocol!=='https:'||!(/\.app\.lhr\.life$|\.trycloudflare\.com$/).test(u.hostname)) throw new Error('invalid address');
+        button.href=u.href;button.textContent='Open the job board';button.removeAttribute('aria-disabled');
+        status.textContent='This page keeps the same address. The board needs the Mac and tunnel online.';
+      }catch(e){button.textContent='Job board link unavailable';status.textContent='The live address has not been published yet. Please try again later.';}
+    })();
+  </script>
+</body>
+</html>
