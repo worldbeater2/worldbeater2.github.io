@@ -32,9 +32,11 @@
         if(!response.ok) throw new Error('address unavailable');
         const {url}=await response.json();
         const u=new URL(url);
-        if(u.protocol!=='https:'||!(/\.app\.lhr\.life$|\.trycloudflare\.com$/).test(u.hostname)) throw new Error('invalid address');
+        if(u.protocol!=='https:'||!(/\.app\.lhr\.life$|\.trycloudflare\.com$|\.(free\.pinggy\.net|run\.pinggy-free\.link)$/.test(u.hostname))) throw new Error('invalid address');
         button.href=u.href;button.textContent='Open the job board';button.removeAttribute('aria-disabled');
-        status.textContent='This page keeps the same address. The board needs the Mac and tunnel online.';
+        status.textContent=u.hostname.endsWith('.pinggy-free.link')||u.hostname.endsWith('.pinggy.net')
+          ? 'The free tunnel may show a one-time Continue warning. This page stays the same; the Mac must be online.'
+          : 'This page keeps the same address. The board needs the Mac and tunnel online.';
       }catch(e){button.textContent='Job board link unavailable';status.textContent='The live address has not been published yet. Please try again later.';}
     })();
   </script>

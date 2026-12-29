@@ -14,7 +14,7 @@ from urllib.parse import urlparse
 HERE = Path(__file__).resolve().parent
 PAGES = "https://worldbeater2.github.io/current.json"
 REPO = "worldbeater2/worldbeater2.github.io"
-HOST = re.compile(r"(?:[a-z0-9-]+\.app\.lhr\.life|[a-z0-9-]+\.trycloudflare\.com)\Z")
+HOST = re.compile(r"(?:[a-z0-9-]+\.app\.lhr\.life|[a-z0-9-]+\.trycloudflare\.com|[a-z0-9-]+\.(?:free\.pinggy\.net|run\.pinggy-free\.link))\Z")
 
 
 def get_json(url: str) -> dict:
@@ -33,7 +33,7 @@ def main() -> None:
     args = parser.parse_args()
     u = urlparse(args.url)
     if u.scheme != "https" or u.path not in ("", "/") or not HOST.fullmatch(u.hostname or ""):
-        parser.error("Expected the root HTTPS URL of a localhost.run or trycloudflare tunnel")
+        parser.error("Expected the root HTTPS URL of a supported tunnel")
     url = f"https://{u.hostname}"
     health = get_json(url + "/api/health")
     if health.get("ok") is not True or health.get("indexed") is not True:
